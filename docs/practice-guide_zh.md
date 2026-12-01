@@ -6,7 +6,7 @@
 
 这里集中记录具体示例的学习目标、源码入口和运行条件。先按主题选择项目；综述章节与项目的对应关系见[学习指南](learning-guide_zh.md#survey-project-map)。条目的[三类标签](../README_zh.md#resource-scope)描述所推荐入口的范围，主题分组不表示 RSI 能力等级。
 
-以下说明来自 **2026-10-22–2026-11-26** 对上游文档与部分源码的核验。逐项核验范围及本地实跑记录见[核验档案](verification_zh.md#verification)。API 示例需要相应模型权限与调用预算，训练配置沿用作者公开设置。
+以下说明来自 **2026-10-22–2026-12-01** 对上游文档与部分源码的核验。逐项核验范围及本地实跑记录见[核验档案](verification_zh.md#verification)。API 示例需要相应模型权限与调用预算，训练配置沿用作者公开设置。
 
 ## 目录
 
@@ -655,6 +655,16 @@ scripts/run_one.sh configs/hotpotqa-8b.yaml
 **推荐入口。** 读[§3](https://arxiv.org/html/2611.27294v1#Sx3)和[算法 1](https://arxiv.org/html/2611.27294v1#Sx6.SSx3)，在[发布的插件](https://github.com/HuangShengZeBlueSky/HookEvo/blob/6322d7448b297a1553b79b3532a429aacd9ade36/artifacts/alfworld/plugins/action-hint.mjs)里，追踪一条 ALFWorld 工具回执如何进入单任务状态、影响后续动作检查。再读[搜索控制器](https://github.com/HuangShengZeBlueSky/HookEvo/blob/6322d7448b297a1553b79b3532a429aacd9ade36/evolution/src/dsh_evolve/abc.py#L243)，看它如何根据候选得分和 hook 输出变化决定晋级。
 
 **条件与证据。** 英文。[合成任务示例](https://github.com/HuangShengZeBlueSky/HookEvo/blob/6322d7448b297a1553b79b3532a429aacd9ade36/README.md#installation)在实际 DeepSeek Harness 运行时使用脚本执行器和玩具任务。需 Linux 或 macOS、Python 3.10–3.12、Node.js 22.19+ 与 npm，无需模型账户。实跑的 A/B/C 三种编辑范围均通过。固定版本提供控制器和 ALFWorld、DBBench、WebShop 的选定 Harness。报告中的 OSBench narrow 实验提供了 80 个训练任务 ID。README 所链接的复现指南在该提交中缺失。[表 2](https://arxiv.org/html/2611.27294v1#Sx4.T2)在 DBBench 的 300 个测试任务上报告三次执行的均值，HookEvo 为 70.56%，本地重跑的 Life-Harness 为 64.11%。作者选报观测到的测试均值最高的检查点。
+
+<a id="playcompass"></a>
+
+### [PlayCompass](https://github.com/fuxiangzhai/PlayCompass) · [论文](https://arxiv.org/abs/2611.36378)
+
+**相关自改进机制 · 基于视觉证据的游戏迭代。** 每轮根据游戏画面更新目标清单，与固定的基础 rubric 配合，修改 Godot 游戏，再把所得游戏与证据带入下一轮。适合学习持续保留的目标如何把视觉反馈接到后续开发。评测期间，模型权重、更新规则与从其他任务蒸馏出的主题库保持固定。
+
+**推荐入口。** 读[§3.1–3.3](https://arxiv.org/html/2611.36378v1#S3.SS1)，再从 [`TargetBuffer.update()`](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/src/playcompass/target_buffer.py#L106)追踪[开发循环](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/src/playcompass/pipeline.py#L593)：刷新未完成／已完成目标、选择修改、回放候选，下一轮再读取保留版本的证据。[公开实验配置](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/configs/playcompass.yaml)的 [`accept_all`](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/src/playcompass/selection.py#L340)会保留有变化且通过构建／运行检查的候选。
+
+**条件与发布范围。** 英文。[文档中的离线入口](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/README.md#installation)为 `bash scripts/setup.sh --minimal`，然后 `bin/playcompass --mode mock develop`。需要 Linux、Python ≥3.10、Godot、`bubblewrap` 用户命名空间与 Xvfb，无模型 API 调用。它的[默认配置](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/configs/default.yaml)使用固定 rubric 演示脚本化修复与回退。发布内容包括开发控制器、演示任务、冻结主题库与 GameCraft-Bench 复现脚本。完整实验还需 Python 3.10/3.12、Codex/Harbor、模型服务与约 7 GB 外部资产。README 估计单任务对照约需四小时。**2026-12-01** 核验范围为源码与配置。
 
 <a id="model-training"></a>
 
@@ -1428,3 +1438,21 @@ evolink-bench --spec examples/smoke.json --output runs/smoke
 ```
 
 **条件与证据。** 中英文文档。示例需要 Python ≥3.11，无需 Docker、GPU 或模型凭据。本地两个脚本任务共交互三次、全部通过，模型调用为零，验证了重试和工作区持久化。运行原生 Agent 评测需 Linux、Docker、模型访问及对应任务和评分包。README 链接了数据下载，源码本身缺少复算论文结果表所需的版本化数据包和完整历史运行配置。[运行指南](https://github.com/BUAA-Self-Evolving/EvoLink-Bench/blob/110adacd7339040a12ecacd8da795d9fcbd0d21f/docs/running.md) · [复现范围](https://github.com/BUAA-Self-Evolving/EvoLink-Bench/blob/110adacd7339040a12ecacd8da795d9fcbd0d21f/docs/reproduction.md)
+
+<a id="gui-harness-tax"></a>
+
+### [Harness Tax for GUI Agents](https://arxiv.org/abs/2611.36377) · [GUI Harness² 工具包](https://github.com/MassLab-SII/Harness2)
+
+**评测工具 · 跨 Harness 配置的稳健性。** 固定模型与桌面任务，调整动作接口、输出协议、历史保留方式和图像预算，学习区分特定配置下的收益与能够迁移到其他配置的表现。先读 §§4.1–4.3 的框架与 Harness Index，再读 §§5.3–5.4 的组件敏感性与失败机制。这个 GUI 评测工具包与 [Google Harness²](#harness2) 是不同项目。[论文 v2，2026-11-30](https://arxiv.org/html/2611.36377v2)
+
+**推荐入口。** 在[固定版源码](https://github.com/MassLab-SII/Harness2/tree/e819323cab6d9a3c9383da34546bacf558de3763)根目录运行以下离线命令，先查看生成的动作接口定义与 `plans/main126/plan.json`，再配置桌面环境。
+
+```bash
+python -m harness2 validate
+python -m harness2 prompt --format json_block --tools primitive --resolution 1280x720
+python -m harness2 matrix --output plans/main126
+```
+
+将提示词中的“Example tool call”代码块保存为 `response.txt`，再运行 `python -m harness2 decode --format json_block --tools primitive --resolution 1280x720 --response response.txt`，查看解析后的动作和待执行计划。
+
+**条件与证据。** 英文。公开发布版 1.0.0 需要 Python ≥3.10，上述离线命令仅使用标准库。本地用 Python 3.12 检查通过：包含 55 个 OSWorld 任务、126 个配置，每组运行一次时为每个模型生成 6,930 次运行计划，并成功解析官方示例。计划标记为 `execution_started: false`，本次没有运行任务或调用模型。实际评测需 Pillow、可用的 OSWorld 桌面环境、模型访问及任务完成判别模型。发布版覆盖主要配置对照，未包含论文中的校验反馈和 SFT 实验。[发布说明](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/CHANGELOG.md) · [环境配置](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/README.md#installation) · [协议与发布范围](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/docs/protocol.md)

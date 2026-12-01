@@ -4,7 +4,7 @@
 
 [Resource directory](../README.md) · [Learning guide](learning-guide.md) · [Practice guide](practice-guide.md)
 
-This archive records source checks from **2026-10-22 through 2026-11-26**. Each dated section specifies its own sources, versions and review scope; a later addition does not refresh earlier checks.
+This archive records source checks from **2026-10-22 through 2026-12-01**. Each dated section specifies its own sources, versions and review scope.
 
 - [Recent survey coverage](#survey-coverage)
 - [Review history and expansion checks](#review-log)
@@ -22,6 +22,7 @@ This archive records source checks from **2026-10-22 through 2026-11-26**. Each 
 - [2026-11-24: Decision harnesses, post-training and co-evolution benchmarks](#verification-2026-11-24)
 - [2026-11-25: Runtime hooks, task generation and evaluation evidence](#verification-2026-11-25)
 - [2026-11-26: Robot co-evolution and longitudinal evaluation](#verification-2026-11-26)
+- [2026-12-01: A survey roadmap, GUI harness measurement and evolving game rubrics](#verification-2026-12-01)
 
 <a id="survey-coverage"></a>
 
@@ -591,3 +592,30 @@ The run checks cover the JevRSI mock and CoEvoBench toy. The five entries were c
 | [RSI Observatory `a6fdac5`](https://github.com/Fucheng1245/RSI-Observatory/tree/a6fdac54ef85ee2cc5fc86c28d35a3b6fffe3e24) | `README.md`, `PAPERS.md`, `radar/LATEST.md` (three) | November 25 refreshes repository metrics and the automated paper feed in the README. The curated paper list and radar remain at the previous content. |
 
 **Follow RSI status.** The [public daily index](https://adongwanai.github.io/follow-rsi/daily/index.html) and pinned source both end at the [November 23 bulletin](https://github.com/adongwanai/follow-rsi/blob/818ffb7e86609780da093541af1ee281bea7fd3f/daily/2026-11-23.md). The README describes the subscription Skill as forthcoming.
+
+<a id="verification-2026-12-01"></a>
+
+### 2026-12-01: A survey roadmap, GUI harness measurement and evolving game rubrics
+
+**Reviewed December 1, Asia/Taipei.** Three additions bring the catalog from **138 to 141**. Names, aliases, arXiv IDs and official URLs were checked against all Markdown tracked at the previous catalog revision, including companion resources and historical records. The new survey and its author collection count as one resource. Paper dates below use UTC submission history.
+
+| Resource | First date / latest checked version | Entry and evidence scope | Coverage in checked indexes |
+| --- | --- | --- | --- |
+| [What Improves, Who Drives It](https://arxiv.org/abs/2611.37168) | **2026-11-27 · v1** | Read §2.2 → §9.3 → §10.2 for seven milestones, what changes, the feedback driving those changes, and evaluation of an improved improver. The [author collection `9f5366e`](https://github.com/DEEP-JLU/Awesome-RSI/tree/9f5366e87ebbeeefb15d99b8516b44791bd35f18) organizes the accompanying literature. Its November 30 update adds the arXiv citation. The verified entry is for reading. | The paper appears in RSI Observatory's [automated README feed](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/README.md#L162) and [weekly radar](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/radar/LATEST.md#L32). No match in the other five indexes' checked files. Feed inclusion does not establish a manual evidence review. |
+| [Harness Tax for GUI Agents](https://arxiv.org/abs/2611.36377) | **2026-11-26 → v2, 2026-11-30** | Read v2 §§4.1–4.3 → §5.3 → §5.4. In [source `e819323`](https://github.com/MassLab-SII/Harness2/tree/e819323cab6d9a3c9383da34546bacf558de3763), the official `validate`, `prompt`, `decode` and `matrix` commands passed locally on Python 3.12.12 without installing the project. Validation found **55 tasks and 126 configurations**. The matrix planned **6,930 episodes per model**. Decoding the documented example produced one click instruction without executing it. No model, VM, OSWorld episode or scoring run was performed. The release excludes the paper's validation-feedback and SFT experiments. MassLab's Harness2 is distinct from Google Harness² and The RSI Tax. | No name, paper-ID or official-URL match in the checked files. |
+| [PlayCompass](https://arxiv.org/abs/2611.36378) | **2026-11-26 · v1** (November 27 in Taipei) | Read §§3.1–3.3 and [source `a9f9aae`](https://github.com/fuxiangzhai/PlayCompass/tree/a9f9aae90581e37b8cedf20caad4af0d9431ca1b), including the setup script, mock / full configs, target buffer, pipeline and selection. A fixed rubric checks the brief while evolving targets guide later game revisions. The mock uses scripted agents and real Godot, with target / rubric evolution disabled by default. We did not install or run it. The full configuration's `accept_all` policy retains changed versions that pass build / runtime checks. The model and update rules stay fixed. | The paper appears in RSI Observatory's [automated README feed](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/README.md#L167) and [weekly radar](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/radar/LATEST.md#L37). No match in the other five indexes' checked files. |
+
+**Coverage scope.** Read 30 public files at fixed revisions across the six existing indexes below and compared their content with the November 26 snapshots. The check excludes other repository files, PDFs, history, issues and external links. “No match” refers only to this scope. The table records index changes separately from paper submission dates.
+
+| Source snapshot | Files checked | Change since November 26 |
+| --- | --- | --- |
+| [Prism `03c97cb`](https://github.com/Prism-Shadow/awesome-rsi/tree/03c97cb9dd3c4d5c6d1c21365cf159207559dea4) | `README.md`, `site/src/data/{methods,papers,systems}.js` (four) | Method entries expanded, including ReSight, EmbodiRSI, EvoTER and skill / image-restoration work. The paper and system data files are unchanged. |
+| [pinkbubble `60c4467`](https://github.com/pinkbubblebubble/awesome-rsi/tree/60c446793e10e5f138d3514e9c5741ddfd04eea6) | `README.md` (one) | Added late-November methods and evaluations, including coverage of existing RoboEvo² and EvoLink-Bench entries. Reclassified RSIBench-Infra as an AI R&D capability proxy. |
+| [LobeHub `0c997ae`](https://github.com/lobehub/awesome-rsi/tree/0c997aedc6dc8f56772c71b0105111780359d85b) | `README.md`, `docs/evidence-comparison.md` (two) | Added method and evaluation entries to the README and restored its visible title. The six-study evidence-comparison document is unchanged. |
+| [natnew `7152191`](https://github.com/natnew/awesome-recursive-self-improvement/tree/7152191ed372ecbc540cfab0601a1f61de2d0d82) | `README.md` (one) | Revision and content unchanged. |
+| [Follow RSI `f1afa55`](https://github.com/adongwanai/follow-rsi/tree/f1afa557e9417f8bda7c6c93765caaee815e9449) | `README.md`, `data/papers.yaml`, `site/papers.json` and November 11–26 daily editions (nineteen) | Added November 24–26 editions and backfilled November 21–23. The core `data/papers.yaml` library is unchanged. The generated paper feed and daily content changed. |
+| [RSI Observatory `cfcedf9`](https://github.com/Fucheng1245/RSI-Observatory/tree/cfcedf9400028b181ac593cc1be0519df6da29dc) | `README.md`, `PAPERS.md`, `radar/LATEST.md` (three) | Updated repository metrics and the automated research feed. The weekly radar is dated November 30. The curated `PAPERS.md` is unchanged. |
+
+**Follow RSI status.** The directly retrieved [public daily index](https://adongwanai.github.io/follow-rsi/daily/index.html) and pinned source both end at the [November 26 edition](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/daily/2026-11-26.md), which contains SEEK and RoboEvo². The November 24 and 25 editions contain ten and five selections. November 27–December 1 daily files are absent from the checked commit's daily directory. The [README](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/README.md#L132) still describes the subscription Skill as forthcoming. The latest bulletin reports incomplete Semantic Scholar collection. Its automatic evidence flags remain distinct from verified full-paper claims.
+
+**New coverage for existing entries.** RoboEvo² now appears in [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/60c446793e10e5f138d3514e9c5741ddfd04eea6/README.md#L287) and the [Follow RSI November 26 edition](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/daily/2026-11-26.md#L20). EvoLink-Bench appears in [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/60c446793e10e5f138d3514e9c5741ddfd04eea6/README.md#L545) and [RSI Observatory's automated feed](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/README.md#L172). These update coverage without adding duplicate catalog resources.

@@ -6,7 +6,7 @@
 
 This guide collects learning goals, source entry points, and running requirements for specific examples. Choose a project by topic; use the [learning guide](learning-guide.md#survey-project-map) to connect it to survey chapters. The [three resource labels](../README.md#resource-scope) describe the recommended entry point; topic groups are not RSI capability levels.
 
-These notes come from upstream documentation and selected source reviews on **2026-10-22–2026-11-26**. The [verification records](verification.md#verification) give the scope of each review, including which local examples ran. API examples require model access and a call budget. Training configurations describe the authors' setups.
+These notes come from upstream documentation and selected source reviews on **2026-10-22–2026-12-01**. The [verification records](verification.md#verification) give the scope of each review, including which local examples ran. API examples require model access and a call budget. Training configurations describe the authors' setups.
 
 ## Contents
 
@@ -654,6 +654,16 @@ The launcher runs in the background. Follow `runs/hotpotqa-8b-seed0/run.log` unt
 **Recommended entry.** Read [§3](https://arxiv.org/html/2611.27294v1#Sx3) and [Algorithm 1](https://arxiv.org/html/2611.27294v1#Sx6.SSx3), then follow an ALFWorld receipt into the episode state and a later action check in the [released plugin](https://github.com/HuangShengZeBlueSky/HookEvo/blob/6322d7448b297a1553b79b3532a429aacd9ade36/artifacts/alfworld/plugins/action-hint.mjs). Read the [search controller](https://github.com/HuangShengZeBlueSky/HookEvo/blob/6322d7448b297a1553b79b3532a429aacd9ade36/evolution/src/dsh_evolve/abc.py#L243) to see where candidate scores and hook changes determine promotion.
 
 **Requirements and evidence.** English. The [synthetic smoke example](https://github.com/HuangShengZeBlueSky/HookEvo/blob/6322d7448b297a1553b79b3532a429aacd9ade36/README.md#installation) runs a scripted actor and toy task with the actual DeepSeek Harness runtime. It needs Linux or macOS, Python 3.10–3.12 and Node.js 22.19+ with npm. A model account is unnecessary. In our check, all three edit scopes (A/B/C) passed. The pinned release includes the controller and selected ALFWorld, DBBench and WebShop harnesses. For the reported OSBench narrow run it supplies 80 training task IDs. The README's linked reproduction guide was absent at this revision. [Table 2](https://arxiv.org/html/2611.27294v1#Sx4.T2) reports 70.56% versus 64.11% for the local Life-Harness rerun on DBBench, across 300 test tasks and three executions. The authors report the checkpoint with the highest observed test mean.
+
+<a id="playcompass"></a>
+
+### [PlayCompass](https://github.com/fuxiangzhai/PlayCompass) · [paper](https://arxiv.org/abs/2611.36378)
+
+**Related self-improvement mechanism · visually grounded game refinement.** Each round uses gameplay frames to refresh an evolving list of targets alongside a fixed anchor rubric, edits the Godot game, and carries the resulting game and evidence into the next round. Learn how persistent targets connect visual feedback to subsequent development. Model weights, update rules and the theme library distilled from other tasks stay fixed during evaluation.
+
+**Recommended entry.** Read [§3.1–3.3](https://arxiv.org/html/2611.36378v1#S3.SS1), then follow [`TargetBuffer.update()`](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/src/playcompass/target_buffer.py#L106) through [the development loop](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/src/playcompass/pipeline.py#L593): refresh open/achieved targets, select an edit, replay the candidate, and use the retained game's evidence next round. In the [published experiment configuration](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/configs/playcompass.yaml), [`accept_all`](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/src/playcompass/selection.py#L340) retains a changed candidate that passes build/runtime checks.
+
+**Requirements and release scope.** English. The [documented offline entry](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/README.md#installation) is `bash scripts/setup.sh --minimal`, then `bin/playcompass --mode mock develop`. It needs Linux, Python ≥3.10, Godot, `bubblewrap` user namespaces and Xvfb, with no model API call. Its [default configuration](https://github.com/fuxiangzhai/PlayCompass/blob/a9f9aae90581e37b8cedf20caad4af0d9431ca1b/configs/default.yaml) exercises scripted repair and rollback with a fixed rubric. The release includes the development controller, demo task, frozen theme library and GameCraft-Bench reproduction scripts. Full runs additionally need Python 3.10/3.12, Codex/Harbor, model endpoints and roughly 7 GB of external assets. The README estimates roughly four hours for its single-task comparison. The **2026-12-01** review covered source and configuration.
 
 <a id="model-training"></a>
 
@@ -1427,3 +1437,21 @@ evolink-bench --spec examples/smoke.json --output runs/smoke
 ```
 
 **Requirements and evidence.** English and Chinese documentation. The example requires Python ≥3.11 and runs locally without Docker, a GPU or model credentials. Both scripted turns passed in three interactions with zero model calls, verifying retry and workspace persistence. Native agent evaluation uses Linux and Docker, model access and the corresponding task and grading packages. The README links a dataset download, and the source checkout lacks the versioned paper package and complete historical configurations needed to regenerate the paper tables. [Running guide](https://github.com/BUAA-Self-Evolving/EvoLink-Bench/blob/110adacd7339040a12ecacd8da795d9fcbd0d21f/docs/running.md) · [Reproduction scope](https://github.com/BUAA-Self-Evolving/EvoLink-Bench/blob/110adacd7339040a12ecacd8da795d9fcbd0d21f/docs/reproduction.md)
+
+<a id="gui-harness-tax"></a>
+
+### [Harness Tax for GUI Agents](https://arxiv.org/abs/2611.36377) · [GUI Harness² toolkit](https://github.com/MassLab-SII/Harness2)
+
+**Evaluation tool · robustness across harness configurations.** Keep the model and desktop tasks fixed while varying action interfaces, output protocols, history policies and image budgets. Learn to distinguish a gain under one preferred configuration from performance that carries across configurations. Read §§4.1–4.3 for the framework and Harness Index, then §§5.3–5.4 for component sensitivity and failure mechanisms. This GUI evaluation toolkit is separate from [Google Harness²](#harness2). [Paper v2, 2026-11-30](https://arxiv.org/html/2611.36377v2)
+
+**Recommended entry.** From the [pinned checkout](https://github.com/MassLab-SII/Harness2/tree/e819323cab6d9a3c9383da34546bacf558de3763), run the offline commands below. Inspect the rendered action schema and `plans/main126/plan.json` before setting up a desktop environment.
+
+```bash
+python -m harness2 validate
+python -m harness2 prompt --format json_block --tools primitive --resolution 1280x720
+python -m harness2 matrix --output plans/main126
+```
+
+Save the prompt's “Example tool call” block as `response.txt`, then run `python -m harness2 decode --format json_block --tools primitive --resolution 1280x720 --response response.txt` to inspect the parsed action and compiled execution plan without executing it.
+
+**Requirements and evidence.** English. Public release 1.0.0 requires Python ≥3.10. These offline commands use only the standard library. Local checks with Python 3.12 passed: 55 bundled OSWorld tasks, 126 configurations and 6,930 planned episodes per model at one repeat, plus successful decoding of the official example. The generated plan leaves `execution_started` set to `false`. Actual evaluation needs Pillow, a working OSWorld desktop provider, model access and a completion judge. The release covers the main configuration study; the paper's validation-feedback and SFT experiments are outside its scope. [Release notes](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/CHANGELOG.md) · [Setup](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/README.md#installation) · [Protocol and release scope](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/docs/protocol.md)

@@ -4,7 +4,7 @@
 
 [资源目录](../README_zh.md) · [学习指南](learning-guide_zh.md) · [实践指南](practice-guide_zh.md)
 
-本档案记录 **2026-10-22 至 2026-11-26** 的来源核验。每个日期小节分别说明来源、版本与核验范围；后续新增不代表重新核验此前记录。
+本档案记录 **2026-10-22 至 2026-12-01** 的来源核验。每个日期小节分别说明来源、版本与核验范围。
 
 - [近期综述覆盖表](#survey-coverage)
 - [核验历史与扩展排漏](#review-log)
@@ -22,6 +22,7 @@
 - [2026-11-24：决策 Harness、后训练与协同演化评测](#verification-2026-11-24)
 - [2026-11-25：运行时钩子、任务生成与评测证据](#verification-2026-11-25)
 - [2026-11-26：机器人协同演化与纵向评测](#verification-2026-11-26)
+- [2026-12-01：综述路线、GUI Harness 测量与游戏评分表演化](#verification-2026-12-01)
 
 <a id="survey-coverage"></a>
 
@@ -591,3 +592,30 @@
 | [RSI Observatory `a6fdac5`](https://github.com/Fucheng1245/RSI-Observatory/tree/a6fdac54ef85ee2cc5fc86c28d35a3b6fffe3e24) | `README.md`、`PAPERS.md`、`radar/LATEST.md`（三个） | 11 月 25 日更新 README 仓库指标和自动论文流，人工整理的论文表与雷达文件内容未变。 |
 
 **Follow RSI 状态。** [线上日报索引](https://adongwanai.github.io/follow-rsi/daily/index.html)和固定源码都更新至 [11 月 23 日简报](https://github.com/adongwanai/follow-rsi/blob/818ffb7e86609780da093541af1ee281bea7fd3f/daily/2026-11-23.md)。README 仍将订阅 Skill 标为即将推出。
+
+<a id="verification-2026-12-01"></a>
+
+### 2026-12-01：综述路线、GUI Harness 测量与游戏评分表演化
+
+**核验日期：12 月 1 日，Asia/Taipei。** 新增三项，目录由 **138 增至 141**。已按名称、别名、arXiv ID 与官方 URL 对照上一目录版本的全部受 Git 跟踪 Markdown 排重，包含伴随资源与历史记录。新综述与作者文献库合计一项。下列论文日期使用 UTC 提交历史。
+
+| 资源 | 首次日期／最新核验版本 | 入口与核验范围 | 已检查索引中的覆盖 |
+| --- | --- | --- | --- |
+| [What Improves, Who Drives It](https://arxiv.org/abs/2611.37168) | **2026-11-27 · v1** | 读 §2.2 → §9.3 → §10.2，理解七个里程碑、改进对象、驱动变化的反馈，以及如何评估改进后的改进器。[作者文献库 `9f5366e`](https://github.com/DEEP-JLU/Awesome-RSI/tree/9f5366e87ebbeeefb15d99b8516b44791bd35f18)整理配套文献，11 月 30 日更新补入 arXiv 引用。属于综述与阅读索引，不是可执行实验。 | 论文命中 RSI Observatory 的 [README 自动论文流](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/README.md#L162)与[周度 radar](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/radar/LATEST.md#L32)。其余五个索引所查文件未命中。自动流收录不等于已人工审核论文证据。 |
+| [Harness Tax for GUI Agents](https://arxiv.org/abs/2611.36377) | **2026-11-26 → v2，2026-11-30** | 读 v2 §§4.1–4.3 → §5.3 → §5.4。在[源码 `e819323`](https://github.com/MassLab-SII/Harness2/tree/e819323cab6d9a3c9383da34546bacf558de3763)中，官方 `validate`、`prompt`、`decode`、`matrix` 命令均在本地 Python 3.12.12 通过，未安装项目。校验得到 **55 个任务、126 种配置**。矩阵规划每模型 **6,930 个 episode**。解析文档示例得到一条 click 指令，未执行该动作。未调用模型、启动 VM、运行 OSWorld episode 或评分。该发布不含论文中的 validation-feedback 与 SFT 实验。MassLab 的 Harness2 与 Google Harness²、The RSI Tax 分别是不同资源。 | 所查文件未命中名称、论文 ID 或官方 URL。 |
+| [PlayCompass](https://arxiv.org/abs/2611.36378) | **2026-11-26 · v1**（台北为 11 月 27 日） | 读 §§3.1–3.3 及[源码 `a9f9aae`](https://github.com/fuxiangzhai/PlayCompass/tree/a9f9aae90581e37b8cedf20caad4af0d9431ca1b)，覆盖安装脚本、mock／完整配置、目标缓冲、主流程与选优。固定评分表检查需求，演化目标引导后续游戏修订。Mock 使用脚本 Agent 与真实 Godot，默认关闭目标／评分表演化。本轮未安装或实跑。完整配置的 `accept_all` 保留发生变化且通过构建／运行检查的版本，不要求分数已提升。模型与更新规则保持固定。 | 论文命中 RSI Observatory 的 [README 自动论文流](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/README.md#L167)与[周度 radar](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/radar/LATEST.md#L37)。其余五个索引所查文件未命中。 |
+
+**覆盖范围。** 读取下列六个已有索引固定提交中的 30 份公开文件，并与 11 月 26 日快照比较内容。不含仓库其他文件、PDF、历史提交、Issue 或外链。“未命中”仅指此范围。索引更新可能补入较早论文，不代表论文刚发布。
+
+| 来源快照 | 所查文件 | 相比 11 月 26 日的变化 |
+| --- | --- | --- |
+| [Prism `03c97cb`](https://github.com/Prism-Shadow/awesome-rsi/tree/03c97cb9dd3c4d5c6d1c21365cf159207559dea4) | `README.md`、`site/src/data/{methods,papers,systems}.js`（四份） | 扩充方法条目，包括 ReSight、EmbodiRSI、EvoTER 及技能／图像恢复工作。论文与系统数据文件未变。 |
+| [pinkbubble `60c4467`](https://github.com/pinkbubblebubble/awesome-rsi/tree/60c446793e10e5f138d3514e9c5741ddfd04eea6) | `README.md`（一份） | 补入 11 月下旬方法与评测，新增对本库已有 RoboEvo²、EvoLink-Bench 的覆盖。将 RSIBench-Infra 调整为 AI R&D 能力代理评测。 |
+| [LobeHub `0c997ae`](https://github.com/lobehub/awesome-rsi/tree/0c997aedc6dc8f56772c71b0105111780359d85b) | `README.md`、`docs/evidence-comparison.md`（两份） | README 新增方法与评测条目，并恢复可见标题。六项研究的证据比较文档未变。 |
+| [natnew `7152191`](https://github.com/natnew/awesome-recursive-self-improvement/tree/7152191ed372ecbc540cfab0601a1f61de2d0d82) | `README.md`（一份） | 提交版本与内容未变。 |
+| [Follow RSI `f1afa55`](https://github.com/adongwanai/follow-rsi/tree/f1afa557e9417f8bda7c6c93765caaee815e9449) | `README.md`、`data/papers.yaml`、`site/papers.json` 及 11 月 11–26 日刊（十九份） | 新增 11 月 24–26 日刊，并补录 11 月 21–23 日内容。核心 `data/papers.yaml` 文献库未变，生成的论文流与日报内容有更新。 |
+| [RSI Observatory `cfcedf9`](https://github.com/Fucheng1245/RSI-Observatory/tree/cfcedf9400028b181ac593cc1be0519df6da29dc) | `README.md`、`PAPERS.md`、`radar/LATEST.md`（三份） | 更新仓库指标与自动论文流，周度 radar 日期为 11 月 30 日。人工整理的 `PAPERS.md` 未变。 |
+
+**Follow RSI 状态。** 直接读取的[线上日报索引](https://adongwanai.github.io/follow-rsi/daily/index.html)与固定源码均截止 [11 月 26 日刊](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/daily/2026-11-26.md)，该刊收录 SEEK 与 RoboEvo²。11 月 24、25 日刊分别收录十篇、五篇。所查提交的 daily 目录不存在 11 月 27 日至 12 月 1 日刊文件。[README](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/README.md#L132)仍将订阅 Skill 标为即将推出。最新刊说明 Semantic Scholar 采集不完整。自动证据标记与已核验全文主张仍需区分。
+
+**已有资源的新增覆盖。** RoboEvo² 现命中 [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/60c446793e10e5f138d3514e9c5741ddfd04eea6/README.md#L287)与 [Follow RSI 11 月 26 日刊](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/daily/2026-11-26.md#L20)。EvoLink-Bench 命中 [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/60c446793e10e5f138d3514e9c5741ddfd04eea6/README.md#L545)与 [RSI Observatory 自动论文流](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/README.md#L172)。这些变化用于更新覆盖记录，不重复增加目录资源。
