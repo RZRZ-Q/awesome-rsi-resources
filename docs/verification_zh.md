@@ -4,7 +4,7 @@
 
 [资源目录](../README_zh.md) · [学习指南](learning-guide_zh.md) · [实践指南](practice-guide_zh.md)
 
-本档案记录 **2026-10-22 至 2026-12-01** 的来源核验。每个日期小节分别说明来源、版本与核验范围。
+本档案记录 **2026-10-22 至 2026-12-07** 的来源核验。每个日期小节分别说明来源、版本与核验范围。
 
 - [近期综述覆盖表](#survey-coverage)
 - [核验历史与扩展排漏](#review-log)
@@ -23,6 +23,7 @@
 - [2026-11-25：运行时钩子、任务生成与评测证据](#verification-2026-11-25)
 - [2026-11-26：机器人协同演化与纵向评测](#verification-2026-11-26)
 - [2026-12-01：综述路线、GUI Harness 测量与游戏评分表演化](#verification-2026-12-01)
+- [2026-12-07：机器人学习闭环、改进器证据与 Harness 成本](#verification-2026-12-07)
 
 <a id="survey-coverage"></a>
 
@@ -619,3 +620,35 @@
 **Follow RSI 状态。** 直接读取的[线上日报索引](https://adongwanai.github.io/follow-rsi/daily/index.html)与固定源码均截止 [11 月 26 日刊](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/daily/2026-11-26.md)，该刊收录 SEEK 与 RoboEvo²。11 月 24、25 日刊分别收录十篇、五篇。所查提交的 daily 目录不存在 11 月 27 日至 12 月 1 日刊文件。[README](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/README.md#L132)仍将订阅 Skill 标为即将推出。最新刊说明 Semantic Scholar 采集不完整。自动证据标记与已核验全文主张仍需区分。
 
 **已有资源的新增覆盖。** RoboEvo² 现命中 [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/60c446793e10e5f138d3514e9c5741ddfd04eea6/README.md#L287)与 [Follow RSI 11 月 26 日刊](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/daily/2026-11-26.md#L20)。EvoLink-Bench 命中 [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/60c446793e10e5f138d3514e9c5741ddfd04eea6/README.md#L545)与 [RSI Observatory 自动论文流](https://github.com/Fucheng1245/RSI-Observatory/blob/cfcedf9400028b181ac593cc1be0519df6da29dc/README.md#L172)。这些变化用于更新覆盖记录，不重复增加目录资源。
+
+<a id="verification-2026-12-07"></a>
+
+### 2026-12-07：机器人学习闭环、改进器证据与 Harness 成本
+
+**核验日期：12 月 7 日，Asia/Taipei。** 新增四项，目录从 **141 增至 145 项**。名称、别名、论文标识与官方地址均对照上一目录版本的全部受版本控制 Markdown 排重，包括伴随链接和历史记录。Harness-RSI 综述与 Scale RSI Bench 在原条目内更新。下表论文日期使用 UTC 提交历史。
+
+**论文与仓库检索。** 核验时，arXiv 七个分类（`cs.AI`、`cs.CL`、`cs.LG`、`cs.MA`、`cs.NE`、`cs.RO`、`cs.SE`）的最新列表停在 12 月 4 日。同时检索 GitHub 上 12 月 1–7 日创建的仓库，并通过原始来源核对入选四篇论文。[arXiv AI 新论文列表](https://arxiv.org/list/cs.AI/new)
+
+| 资源 | 首发日期／已核最新版本 | 入口与证据范围 | 所查索引中的覆盖 |
+| --- | --- | --- | --- |
+| [LoopEngine](https://arxiv.org/abs/2612.06147) | **2026-12-03 · v1** | 先读[源码 `f40f7b5`](https://github.com/BofangJia/LoopEngine/tree/f40f7b5bf3361dbba9fe54e4c556f29e258fe302)的 `docs/method.md` 与 LIBERO 指南，再追踪闭环、advantage 计算与训练代码。部署 rollout 为下一轮策略训练供给数据，训练配方保持固定。论文设置使用 Linux，LIBERO 用两张 80 GB GPU，RoboTwin 用八张。本轮检查源码与说明，未运行训练或评测。 | [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/0e7da9de9bd21d2e018a81a10012d6c40f2211bd/README.md#L360)与 [RSI Observatory 自动论文流](https://github.com/Fucheng1245/RSI-Observatory/blob/77056c187dd2578ad0cdb68466c0fc16b5d2b607/README.md#L162)。 |
+| [Self-Modification Without Self-Improvement?](https://arxiv.org/abs/2612.04773) | **2026-12-03 · v1**；[证据包](https://zenodo.org/records/24764825) **1.0.0，12 月 3 日** | 阅读 §§3.1–3.6 → §6／附录 G → 附录 J–K。Python 3.12.12 下，官方清单检查通过 **368 个文件**，Study 3 复算通过 **102 项比较**，所选改进器的源码／diff／选择规则检查通过。这些检查从公开导出数据复算算术，没有调用模型或执行候选程序。原始模型日志与多数演化状态未公开；附录 K 另述的回放与模拟流水线不是公开即用实验。 | [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/0e7da9de9bd21d2e018a81a10012d6c40f2211bd/README.md#L574)。 |
+| [HarnessTax：编程 Agent](https://arxiv.org/abs/2612.05657) | **2026-12-03 · v1** | 阅读 §§3–4 → §6 → §8 与附录 C，再查看[公开轨迹浏览器](https://harnesstax.github.io/traces/)及[数据集版本 `3131f46`](https://huggingface.co/datasets/melissapan/harnesstax/tree/3131f466576ff8f6fd746d71e36d548efbccdb76)。浏览器无需安装，适合学习编码 Agent 的上下文与 token 成本。本轮核对论文及公开材料，未重跑 Agent。未核实 Token Accountant 代码及可安装包可用。该编码研究与已有 GUI Harness Tax、The RSI Tax 分属不同工作。 | 所查文件未匹配到名称、论文 ID 或官方地址。 |
+| [RSInfer](https://arxiv.org/abs/2612.05815) | **2026-12-03 · v1** | 阅读[源码 `2cb4788`](https://github.com/open-agent-infra/RSInfer/tree/2cb4788363fc743792a8a34550f5c1d2ca670175)，重点看框架边界与 `tests/framework/formal/README.md`。文档中的协议检查需要 Python ≥3.12、uv 和 Java ≥11；bootstrap 下载 TLC 1.7.4。它结合有界协议探索与 Python 轨迹回放，无需模型或 GPU。本轮只查源码，未执行。持久化的 engine 代码与配置支持外部优化，提案器与核心保持固定。完整推理服务还需要权重、兼容的 CUDA／kernel 与 GPU。 | [pinkbubble](https://github.com/pinkbubblebubble/awesome-rsi/blob/0e7da9de9bd21d2e018a81a10012d6c40f2211bd/README.md#L493)与 [RSI Observatory 自动论文流](https://github.com/Fucheng1245/RSI-Observatory/blob/77056c187dd2578ad0cdb68466c0fc16b5d2b607/README.md#L166)。 |
+
+**覆盖范围。** 将六个已收录索引的 30 个公开文件与 12 月 1 日快照比较。重新获取已变化版本中的八个文件；另外 22 个文件在重核仓库 HEAD 后沿用相同版本。四个文件存在实质内容变化。范围不含仓库其他文件、PDF、历史、issue 和外链页面。“未匹配”仅指此范围；自动论文流收录不代表人工证据审查。
+
+| 来源快照 | 所查文件 | 相比 12 月 1 日的变化 |
+| --- | --- | --- |
+| [Prism `8f4b19a`](https://github.com/Prism-Shadow/awesome-rsi/tree/8f4b19a95e79fbdd4d1604ccb83f0d465f59a6f7) | `README.md`、`site/src/data/{methods,papers,systems}.js`，共四个 | README 与方法数据新增 RecurNav、EvoSkill3D、VideoRSI 等条目；论文与系统数据未变。 |
+| [pinkbubble `0e7da9d`](https://github.com/pinkbubblebubble/awesome-rsi/tree/0e7da9de9bd21d2e018a81a10012d6c40f2211bd) | `README.md`，一个 | 补入 11 月末至 12 月初研究，包括 LoopEngine、RSInfer 和改进器对照；Harness-RSI 综述改链 v3，加入 Scale 发布页面。 |
+| [LobeHub `0c997ae`](https://github.com/lobehub/awesome-rsi/tree/0c997aedc6dc8f56772c71b0105111780359d85b) | `README.md`、`docs/evidence-comparison.md`，共两个 | 版本未变。 |
+| [natnew `7152191`](https://github.com/natnew/awesome-recursive-self-improvement/tree/7152191ed372ecbc540cfab0601a1f61de2d0d82) | `README.md`，一个 | 版本未变。 |
+| [Follow RSI `f1afa55`](https://github.com/adongwanai/follow-rsi/tree/f1afa557e9417f8bda7c6c93765caaee815e9449) | `README.md`、`data/papers.yaml`、`site/papers.json` 及 11 月 11–26 日刊，共十九个 | 版本未变。 |
+| [RSI Observatory `77056c1`](https://github.com/Fucheng1245/RSI-Observatory/tree/77056c187dd2578ad0cdb68466c0fc16b5d2b607) | `README.md`、`PAPERS.md`、`radar/LATEST.md`，共三个 | README 仓库统计与自动论文流变化；人工论文清单及 11 月 30 日 radar 未变。 |
+
+**Follow RSI 状态。** 直接获取的[线上日报索引](https://adongwanai.github.io/follow-rsi/daily/index.html)返回 HTTP 200，与 12 月 1 日副本逐字节一致。线上索引与固定源码仍截止 [11 月 26 日刊](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/daily/2026-11-26.md)。该提交的目录不存在 11 月 27 日至 12 月 7 日日刊文件。[README](https://github.com/adongwanai/follow-rsi/blob/f1afa557e9417f8bda7c6c93765caaee815e9449/README.md#L132)仍将订阅 Skill 标为即将推出。
+
+**已有资源更新。** Harness-RSI 综述官方 [Preprints.org v3](https://www.preprints.org/manuscript/202610.2293/v3)于 11 月 29 日提交、**12 月 2 日发布**。正文保留来自 62 篇论文与一个基准的 95 条分类—来源记录，另有 20 个配置的标注检查。[作者仓库 `c1e2d59`](https://github.com/LucasXinYu/harness-rsi/tree/c1e2d59130d7be1cf27814b10d01ff83d9a299ce)仍链接 11 月 14 日阅读稿与平台 v2，数据集 v0.8.0 独立管理版本。[pinkbubble 综述条目](https://github.com/pinkbubblebubble/awesome-rsi/blob/0e7da9de9bd21d2e018a81a10012d6c40f2211bd/README.md#L75)现已链接 v3。此前日期记录保留当时的版本范围。
+
+Scale 的 [12 月 2 日介绍](https://labs.scale.com/blog/rsi-bench)与[榜单](https://labs.scale.com/leaderboard/rsi-bench)说明 **十个 AI R&D 领域、45 项任务**，采用隐藏测试与固定预算。这是已收录的 Scale RSI Bench，不另计资源。发布内容测量研发任务能力，并注明论文即将推出。45 项任务的评测范围不等于仓库已公开全部任务包。[pinkbubble 条目](https://github.com/pinkbubblebubble/awesome-rsi/blob/0e7da9de9bd21d2e018a81a10012d6c40f2211bd/README.md#L619)已链接新页面。

@@ -94,7 +94,7 @@
 
 本表连接已收录的教程、实践项目和评测示例。表中横跨[三类资源](../README_zh.md#resource-scope)，阅读分支表示主题，不代表 RSI 能力等级。对应关系是本目录的学习建议；除非明确说明，不表示综述已引用该项目，部分项目晚于综述发布。先围绕学习目标尝试链接中的示例，再回到对应综述章节比较机制。
 
-项目入口依据 **2026-10-22–2026-11-23** 阅读的上游文档与代码整理，未运行示例。每行的实践说明集中记录环境、模型访问、运行门槛和具体命令；各资源的核验日期与范围见[核验档案](verification_zh.md#verification)。
+项目入口依据 **2026-10-22–2026-12-07** 的来源核验整理。各实践条目说明环境、模型访问和运行命令。[核验档案](verification_zh.md#verification)记录每项的核验范围和本地实跑情况。
 
 | 阅读分支／对应综述 | 项目与上手入口 | 学习目标与范围 |
 | --- | --- | --- |
@@ -145,6 +145,7 @@
 | **模型权重与 Harness 内化** — [LLM Overview §§4.3–4.4](https://arxiv.org/html/2603.25681v3) | [BaseRSI：计划 → 编辑后的学生模型 → 导出 checkpoint](practice-guide_zh.md#basersi) | 追踪提案与重拟合样本分别来自哪个模型，再核对冻结的基准划分和产生权重编辑的成本。 |
 | **模型训练：引导教师轨迹** — [LLM Overview §§4.3–4.4](https://arxiv.org/html/2603.25681v3)，本目录的学习配对 | [AutoMaster：技能样例 → 匹配的训练对照](practice-guide_zh.md#automaster) | 追踪教师行为如何进入入选示范与学生训练。核对哪些预算和模型保持固定，以及下一轮更新的是哪部分策略。 |
 | **模型训练：求解器引导的任务构造** — [Co-Evolution §4.1.2](https://arxiv.org/html/2608.10299v1#S4.SS1.SSS2)，本目录的学习配对 | [FinEvo：工作簿 → 任务约定 → 验证器 → 策略更新](practice-guide_zh.md#finevo) | 追踪 Solver 反馈如何改变任务难度，以及任务怎样进入训练。分清公开输入、验证器私有目标和留出计分。 |
+| **模型训练：机器人部署反馈** — [Physical AI RSI §§III–IV](https://arxiv.org/html/2610.38266v1)，本目录的学习配对 | [LoopEngine：二元结果 → 跨轮参照 → 重新部署](practice-guide_zh.md#loopengine) | 追踪相同初始条件下的成功与失败怎样影响下一轮策略。用相同采样预算对比仅模仿成功的训练，并用独立随机种子评测。 |
 | **经验、记忆与技能** — [Frontis §§2–4](https://github.com/FrontisAI/Awesome-Self-Improving-Agents/blob/main/Self_Improving_Agents.pdf) | [Hello Generic Agent 第 4 章](https://datawhalechina.github.io/hello-generic-agent/part1/chapter4/) → [第 12 章](https://datawhalechina.github.io/hello-generic-agent/part2/chapter12/)；安装其关联的 GenericAgent 实现。 [实践说明](practice-guide_zh.md#hello-generic-agent)。 | 将已完成任务整理成可复用 SOP／脚本，再观察后续会话如何检索。学习保留什么、何时复用；验证主要依靠提示约束，可能需要用户指导。 |
 | **应用记忆：准入与持久化** | [agent-qa 记忆源码路线](practice-guide_zh.md#agent-qa)：文档 → 候选晋升门控 → 持久记忆包文件。 | 追踪经核实的 QA 证据如何成为可复用应用知识及后续运行上下文；区分本地准入与 CI 提案。本源码路线不测量性能提升。 |
 | **经验：可复用上下文** — [Modern Agentic Systems §6.1.2](https://arxiv.org/html/2607.13104v1#S6.SS1.SSS2)明确讨论 ACE | [ACE Formula CLI](https://github.com/ace-agent/ace/blob/main/eval/finance/run.py) → 保存／重载 `best_playbook.txt`；[实践说明](practice-guide_zh.md#ace)。 | 跟踪反馈如何变成保留的经验条目，并进入后续样本。在模型权重固定时，对比适应前与重载选优手册后的持出集结果。 |
@@ -171,11 +172,14 @@
 | **评测：推荐系统研究** — [Modern Agentic Systems §8](https://arxiv.org/html/2607.13104v1) | [AutoRSE：HSTU → 启动预览 → 来源记录](practice-guide_zh.md#autorse) | 追踪每次实验改了什么，并依据公共验证集选优；启动预览或格式检查不等于隐藏测试结果。 |
 | **代码：程序演化预备练习** — [Coding Agents §§3、7–8](https://arxiv.org/html/2608.03392v4) | [ShinkaEvolve 教程](https://github.com/SakanaAI/ShinkaEvolve/blob/main/examples/shinka_tutorial.ipynb)；也可选 [OpenEvolve 函数最小化](https://github.com/algorithmicsuperintelligence/openevolve/tree/main/examples/function_minimization)。 [ShinkaEvolve 实践说明](practice-guide_zh.md#shinkaevolve)；[OpenEvolve 实践说明](practice-guide_zh.md#openevolve)。 | 跟踪代码变异、评估反馈、选择和候选保存。示例演化的是任务程序，可用于理解综述中进一步要求的 Agent 组件更新边界。 |
 | **程序搜索：训练基础设施** — [Coding Agents §§7–8](https://arxiv.org/html/2608.03392v4) | [InfraRSI：CPU 教学示例 → 保留试验 → 下轮搜索初始化](practice-guide_zh.md#infrarsi) | 学习训练约束如何限制配置／代码搜索，以及保留证据如何指导后续提案。教学示例模拟测量；真实运行需匹配任务与完整预算。 |
+| **程序搜索：推理基础设施** — [Self-Evolving Coding Agents §§7–8](https://arxiv.org/html/2608.03392v4)，本目录的学习配对 | [RSInfer：追踪在线更新 → 检查事务协议](practice-guide_zh.md#rsinfer) | 跟踪引擎候选改动如何经过性能测量、验证、提交或回滚，区分保留服务版本与学出更好的优化器。 |
 | **评测：基础设施优化** — [Coding Agents §§7–8](https://arxiv.org/html/2608.03392v4)，本目录的学习配对 | [RSIBench-Infra：Lite 成绩 → 任务卡与轨迹](practice-guide_zh.md#rsibench-infra) | 比较提速前先看正确性约束和计时参考值，核对各排行榜均值使用了哪些工作负载。 |
 | **评测：研究算力利用率** — [The Path §§2.1–2.3、6](https://www.preprints.org/manuscript/202608.0051)，本目录的学习配对 | [ComputeWise：匹配公开运行 → 参考调度](practice-guide_zh.md#computewise) | 检查省下的时间来自减少无用作业，还是调度更紧凑。分别解读模拟利用率和真实 GPU 测量。 |
 | **评测：定位干预收益** — [Self-Evolving Agents §7](https://arxiv.org/html/2507.21046v4)，本目录的学习配对 | [Which Failure Does an Intervention Repair?：单轴对照 → 公开记录](practice-guide_zh.md#intervention-failure) | 固定三个因素，只比对第四个因素的变动。把总分变化归因到技能或 Harness 之前，先读失败标签。 |
 | **评测：依赖任务流中的复用** — [Self-Evolving Agents §7](https://arxiv.org/html/2507.21046v4)，本目录的学习配对 | [EvoLink-Bench：脚本重试 → 工作区快照 → 后续探针任务](practice-guide_zh.md#evolink-bench) | 比较 Reset、Frozen 和 Evolving。核对工件是否保留、下一轮是否使用，以及哪些对照能支撑持久收益的结论。 |
 | **评测：接口敏感性** — [What Improves, Who Drives It §10.1](https://arxiv.org/html/2611.37168v1#S10.SS1)，本目录的学习配对 | [Harness Tax for GUI Agents：改变接口 → 比较成绩分布](practice-guide_zh.md#gui-harness-tax) | 固定模型与任务，观察设置变化是否会改变排名，再把论文的 Harness Index 和均值、波动一同解读。 |
+| **评测：编程 Harness 的成本** — [What Improves, Who Drives It §10.1](https://arxiv.org/html/2611.37168v1#S10.SS1)，本目录的学习配对 | [HarnessTax：同条件运行 → 基于轨迹的成本归因](practice-guide_zh.md#coding-harness-tax) | 固定模型和任务，比较成功率、付费输入、输出和上下文增长，再判断 Harness 修改带来的收益。 |
+| **评测：改写后的改进器** — [What Improves, Who Drives It §9.3](https://arxiv.org/html/2611.37168v1#S9.SS3)，本目录的学习配对 | [Self-Modification Without Self-Improvement?：预算控制 → 证据复算](practice-guide_zh.md#self-modification-evidence) | 在相同历史访问权限和资源上限下，判断改写改进器是否胜过固定驱动器，再用公开数据核对报告中的比较结果。 |
 | **自主性：小型工程入口** — [The Last AI §§2.2–3](https://arxiv.org/html/2609.11873v3) | [learn-deepseek-harness L1](https://github.com/Prism-Shadow/learn-deepseek-harness/tree/main/basics/L01_agent_loop) → 按课程顺序 → [L10](https://github.com/Prism-Shadow/learn-deepseek-harness/tree/main/advanced/L10_self_modification)。 [实践说明](practice-guide_zh.md#learn-deepseek-harness)。 | 观察 Agent 能提出、注册哪些工具变化。L10 生成的工具只在当前进程中保留；对照综述辨认扩展为完整改进闭环所需的评估、接受与持久化机制。 |
 | **代码与自主性：研究实现** — [Coding Agents §§3、7–8](https://arxiv.org/html/2608.03392v4)；[The Last AI §3](https://arxiv.org/html/2609.11873v3) | [DGM 环境搭建](https://github.com/jennyzzt/dgm#setup) → [DGM_outer.py](https://github.com/jennyzzt/dgm/blob/main/DGM_outer.py) → [self_improve_step.py](https://github.com/jennyzzt/dgm/blob/main/self_improve_step.py)。 [实践说明](practice-guide_zh.md#dgm)。 | 跟踪编码 Agent 自身的修改、后代评估与档案复用；继承的 Agent 实现参与下一轮自修改。对比任务程序演化，记录 Agent 可以修改什么、外部评估控制什么。 |
 | **编码 Agent 与改进器代码** — [Coding Agents §§7–8](https://arxiv.org/html/2608.03392v4) | [ELITE：同父代修改 → 整合 → 迁移](practice-guide_zh.md#elite) | 比较机制整合与按基准得分选优，分别记录结构检查、下游评测和受运行配置影响的演化成本。 |

@@ -6,7 +6,7 @@
 
 这里集中记录具体示例的学习目标、源码入口和运行条件。先按主题选择项目；综述章节与项目的对应关系见[学习指南](learning-guide_zh.md#survey-project-map)。条目的[三类标签](../README_zh.md#resource-scope)描述所推荐入口的范围，主题分组不表示 RSI 能力等级。
 
-以下说明来自 **2026-10-22–2026-12-01** 对上游文档与部分源码的核验。逐项核验范围及本地实跑记录见[核验档案](verification_zh.md#verification)。API 示例需要相应模型权限与调用预算，训练配置沿用作者公开设置。
+以下说明来自 **2026-10-22–2026-12-07** 对上游文档与部分源码的核验。逐项核验范围及本地实跑记录见[核验档案](verification_zh.md#verification)。API 示例需要相应模型权限与调用预算，训练配置沿用作者公开设置。
 
 ## 目录
 
@@ -194,6 +194,16 @@ infrarsi report examples/toy_cpu
 该示例模拟耗时、显存和损失，讲解任务约束、候选拒绝与报告；不训练模型，也未启用 LLM 引导的 B-Comp。随后按[真实任务流程](https://github.com/TokenRhythm/InfraRSI/blob/512f8ea784054f4ca3331d03cc6589267a4cbdf5/README.md#-getting-started)学习 `init` → `doctor` → `run --strategy bcomp --llm codex-cli` → `report` → 用 `apply` 预览。固定工作负载和预算，对比 `--experience off` 与保留经验的结果。
 
 **运行要求。** 中英文 README；Python ≥3.10。toy 无需 GPU 或模型凭据。真实优化需要已能正常运行的训练任务、对应框架／GPU，以及已登录的 coding CLI 或模型 API。搜索预算不包含 baseline 检查、诊断及最终复验。[Claude Code／Codex Skill](https://github.com/TokenRhythm/InfraRSI/blob/512f8ea784054f4ca3331d03cc6589267a4cbdf5/agent_skill/README.md) 是可选交互入口，于 11 月 12 日新增；论文初版为 UTC 11 月 8 日。报告中的 8–16 张 H100／H200 是实验配置，不是最低要求。
+
+<a id="rsinfer"></a>
+
+### [RSInfer](https://github.com/open-agent-infra/RSInfer) · [论文](https://arxiv.org/abs/2612.05815)
+
+**相关自改进机制 · 迭代式程序优化基础设施。** 外部 coding agent 修改调度器、kernel 等推理引擎单元。源码／配置版本及其身份标识成为后续修改的基线，常驻权重与运行时状态用来降低更新成本；这些常驻状态不是学到的 Agent 记忆。报告中的优化过程保持框架核心固定，已发布系统不演化外部提案器。适合学习如何区分候选代码、实时状态、事务结果与独立测得的性能。
+
+**推荐入口。** 读[§2.1 → §§3–4](https://arxiv.org/html/2612.05815v1#S2.SS1)，再从[热更新教程](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/doc/quickstart.md#33-reload-scheduler-code-and-check-its-logs)追踪一次调度器修改，进入[变更协调器](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/engine/core/change/coordinator.py#L332)和[版本／事件记录](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/engine/core/change/eventlog.py)。`apply` 成功表示变更事务完成，不代表吞吐提升；候选晋级仍需单独冷启动评测。修改[框架核心](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/engine/framework.toml)需要重启引擎。
+
+**条件与发布范围。** 中英文 README 与部署指南。[无需模型的协议检查入口](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/tests/framework/formal/README.md)需要 Python ≥3.12、`uv`、Java ≥11 与开发依赖：先执行 `uv sync --python 3.12`，再执行 `uv run python tests/framework/formal/run.py --bootstrap --replay`；首次 bootstrap 会下载固定版本的 TLC jar。检查内容是有界 TLA+ 模型与 Python 轨迹回放，不是 GPU 正确性或速度测量。发布内容包含引擎和针对工作负载的优化分支；`master` 是通用基线。完整服务还需要模型权重、兼容的 CUDA／kernel 依赖及相应 GPU；公开示例使用一张或四张 SM100，不是已核验的最低配置。独立评测／谱系管理 daemon 仍在[路线图](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/README.md#roadmap--documentation)中。**2026-12-07** 核验源码；本目录未安装、执行协议测试、启动服务或调用模型。
 
 <a id="agent-code"></a>
 
@@ -831,6 +841,16 @@ basersi pipeline --list
 
 **门槛与证据。** 双语文档。官方[发布校验](https://github.com/pcj-sudo/FinEvo/blob/c94868d3246047e4dbd04133a5e72ccc34831baa/README.md#2-validate-the-example)在 Python 3.12 下通过，核对了 20 个任务包、文件哈希和同步训练配置。该检查无需重算工作簿或调用模型。运行求解需要 Docker、LibreOffice 和模型端点，[训练指南](https://github.com/pcj-sudo/FinEvo/blob/c94868d3246047e4dbd04133a5e72ccc34831baa/training/README.md)使用 6 台各配 8 张 GPU 的节点。论文的 88 个训练任务和 22 个留出任务来自 11 份源工作簿。公开包包含两份示例工作簿及其任务。
 
+<a id="loopengine"></a>
+
+### [LoopEngine](https://github.com/BofangJia/LoopEngine) · [论文](https://arxiv.org/abs/2612.06147)
+
+**相关自改进机制 · 机器人策略后训练。** 先读 §§3.2–3.4 的两个训练阶段，再看 §4.1 的同采样预算对照。第一阶段模仿成功轨迹。第二阶段将每条轨迹的二元结果与同一初始条件下的其他结果比较，参照纳入上一轮，用相对反馈做第二次更新。新版动作策略沿用同一训练流程采集下一轮轨迹。[论文 v1](https://arxiv.org/html/2612.06147v1)
+
+**推荐入口。** 从[方法与源码地图](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/docs/method.md)进入 [`advantage.py`](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/loopengine/advantage.py) 和 [`loop.py`](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/loopengine/loop.py)，追踪上一轮结果如何进入训练，以及采集与评测如何使用不同随机种子。动手可先做[公开 LIBERO 检查点评测](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/docs/libero.md#5-evaluate-a-checkpoint)，文档使用 `python -m loopengine.loop` 加 `--rounds 0`。再看[训练配置](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/docs/libero.md#4-run-loopengine)的十轮流程，每轮采集 8,000 条训练轨迹。
+
+**运行门槛与证据。** 英文。仿真需要 Linux、固定版本的 OpenPI/JAX 环境、NVIDIA GPU、模型权重和仿真资产。作者在 LIBERO 上用两张 80 GB GPU，在 RoboTwin 2.0 上用八张。公开仓库与检查点覆盖 π₀.₅ 的仿真路线。**2026-12-07** 核验覆盖源码和启动说明。[环境准备](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/README.md#installation) · [公开检查点](https://huggingface.co/collections/bofang1227/loopengine)
+
 <a id="memory-skills"></a>
 
 ## 记忆与技能
@@ -1283,6 +1303,8 @@ rsib report <worktree>
 
 **语言与运行条件。** 英文；Python ≥3.12、`pip install -e ".[runner]"`、Harbor、模型 API 访问与已配置的 Modal GPU sandbox。核验 README 中的任务需要 GPU，具体硬件与超时由各任务规定。只读任务合同无需算力服务。使用上面链接的 Scale 仓库／官网；`recursive-self-improvement-bench.com` 与 RSIBench-Data 是不同资源，任务数量也不同。
 
+[12 月 2 日发布的方法说明](https://labs.scale.com/blog/rsi-bench)和[官方结果](https://labs.scale.com/leaderboard/rsi-bench)提供了样例的整体背景。公开报告覆盖 10 个领域的 45 项任务，使用隐藏测试衡量任务结果缩小了多少基线与目标之间的差距。先读评分定义，再看公开样例如何把它落实为可执行任务。
+
 <a id="autorse"></a>
 
 ### [AutoRSE](https://github.com/Ray-Tiann/AutoRSE) · [论文](https://arxiv.org/abs/2610.37228)
@@ -1456,3 +1478,31 @@ python -m harness2 matrix --output plans/main126
 将提示词中的“Example tool call”代码块保存为 `response.txt`，再运行 `python -m harness2 decode --format json_block --tools primitive --resolution 1280x720 --response response.txt`，查看解析后的动作和待执行计划。
 
 **条件与证据。** 英文。公开发布版 1.0.0 需要 Python ≥3.10，上述离线命令仅使用标准库。本地用 Python 3.12 检查通过：包含 55 个 OSWorld 任务、126 个配置，每组运行一次时为每个模型生成 6,930 次运行计划，并成功解析官方示例。计划标记为 `execution_started: false`，本次没有运行任务或调用模型。实际评测需 Pillow、可用的 OSWorld 桌面环境、模型访问及任务完成判别模型。发布版覆盖主要配置对照，未包含论文中的校验反馈和 SFT 实验。[发布说明](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/CHANGELOG.md) · [环境配置](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/README.md#installation) · [协议与发布范围](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/docs/protocol.md)
+
+<a id="coding-harness-tax"></a>
+
+### [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657) · [轨迹查看器](https://harnesstax.github.io/traces/)
+
+**评测工具 · 编程 Harness 成本。** 读 §§3–4 的 Claude Code、Codex 与 Pi 对照、§6 的成本拆分和 §8 的组件消融。学习固定模型和任务后，如何比较成功率，以及前缀、累积上下文和模型输出各自的成本。可以和 [GUI Harness 敏感性研究](#gui-harness-tax)搭配阅读。[论文 v1](https://arxiv.org/html/2612.05657v1)
+
+**推荐入口。** 在[公开轨迹查看器](https://harnesstax.github.io/traces/)选取同一个任务和模型，对照两种 Harness，再用附录 C 理解成本是怎样估算归因的。从单条轨迹推及整体表现前，回到 §§3–4 看重复运行及汇总对照。[公开数据](https://huggingface.co/datasets/melissapan/harnesstax/tree/3131f466576ff8f6fd746d71e36d548efbccdb76)还覆盖受控实验。
+
+**运行门槛与证据。** 英文。浏览器入口使用已发布运行记录，无需本地环境或模型 API。运行新实验需要基准任务、Harness 和模型访问。**2026-12-07** 核验覆盖论文、查看器任务清单和数据集文件列表。
+
+<a id="self-modification-evidence"></a>
+
+### [Self-Modification Without Self-Improvement?](https://arxiv.org/abs/2612.04773) · [证据包](https://zenodo.org/records/24764825)
+
+**评测工具 · 同预算下比较改进器。** 学习如何让自应用改进器与固定驱动器共享历史访问条件、嵌套资源上限和终点评测，再比较它们产生的改进。先读 §§3.1–3.6 的对照设计，再读 §6 与附录 G 的更宽预算对照。附录 J 提供一个演化后的源码示例；附录 K 区分导出数据的算术复算与作者另外提供的回放、仿真流程。[论文 v1](https://arxiv.org/html/2612.04773v1)
+
+**推荐入口。** 下载并解压 2026-12-03 发布的 [1.0.0 版归档](https://zenodo.org/api/records/24764825/files/zenodo-evidence-release.zip/content)，在其中的 `anon-evidence/` 目录运行官方离线入口，输出目录须尚不存在：
+
+```bash
+python -B verify_package.py
+python -I -B study3/recompute.py --output ../study3-recompute
+python -I -B improver-example/check.py
+```
+
+对照 `study3/data/task_means.csv` 与生成的 `comparison.csv`、`summary.json`，再读 `improver-example/selected-vs-I0.diff`。数据包含 30 个区组 × 五个标签 × 六个问题。本地已通过 368 个文件的清单校验、Study 3 全部 102 项对照（表 3 的 48 项与附录 G 的 54 项），以及所选改进器的源码、选择规则和差异检查。
+
+**条件与证据。** 英文；上述命令已用 Python 3.12 和标准库运行，无需模型调用，也不执行候选程序。这是选取部分材料的证据包：不含原始模型日志和大多数演化源码状态，附带 Harness 供源码阅读，不能直接重跑完整实验。主入口 `reproduce.py` 还需要指定版本的 NumPy、SciPy 和 pandas，本次未运行。阅读冻结计划时结合 `provenance/chronology.md`：公开哈希可以核对内容，但不能独立证明事前注册时间。

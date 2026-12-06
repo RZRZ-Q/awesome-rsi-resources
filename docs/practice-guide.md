@@ -6,7 +6,7 @@
 
 This guide collects learning goals, source entry points, and running requirements for specific examples. Choose a project by topic; use the [learning guide](learning-guide.md#survey-project-map) to connect it to survey chapters. The [three resource labels](../README.md#resource-scope) describe the recommended entry point; topic groups are not RSI capability levels.
 
-These notes come from upstream documentation and selected source reviews on **2026-10-22–2026-12-01**. The [verification records](verification.md#verification) give the scope of each review, including which local examples ran. API examples require model access and a call budget. Training configurations describe the authors' setups.
+These notes come from upstream documentation and selected source reviews on **2026-10-22–2026-12-07**. The [verification records](verification.md#verification) give the scope of each review, including which local examples ran. API examples require model access and a call budget. Training configurations describe the authors' setups.
 
 ## Contents
 
@@ -194,6 +194,16 @@ infrarsi report examples/toy_cpu
 This example simulates time, memory and loss to teach contracts, rejected candidates and reports; it neither trains a model nor exercises LLM-guided B-Comp. Continue with the [real-job workflow](https://github.com/TokenRhythm/InfraRSI/blob/512f8ea784054f4ca3331d03cc6589267a4cbdf5/README.md#-getting-started): `init` → `doctor` → `run --strategy bcomp --llm codex-cli` → `report` → preview `apply`. Compare `--experience off` with retained experience under the same workload and budget.
 
 **Requirements.** Bilingual README; Python ≥3.10. The toy needs no GPU or model credentials. Real optimization needs an already working training job, its framework / GPUs and an authenticated coding CLI or model API. Search caps exclude baseline checks, diagnosis and final verification. The [Claude Code / Codex Skill](https://github.com/TokenRhythm/InfraRSI/blob/512f8ea784054f4ca3331d03cc6589267a4cbdf5/agent_skill/README.md) is an optional interface, added November 12; the paper first appeared November 8 UTC. The reported 8–16 H100/H200 configurations are experiment setups, not minimum requirements.
+
+<a id="rsinfer"></a>
+
+### [RSInfer](https://github.com/open-agent-infra/RSInfer) · [paper](https://arxiv.org/abs/2612.05815)
+
+**Related self-improvement mechanism · infrastructure for iterative program optimization.** An external coding agent edits serving-engine units such as schedulers and kernels. Source/configuration versions and their identities provide a new baseline for later edits; keeping weights and runtime state resident reduces update cost. That resident state is not learned agent memory. The reported campaigns keep the framework core fixed, and the release does not evolve the external proposer. Learn how to separate a candidate's code, live state, transaction outcome and independently measured performance.
+
+**Recommended entry.** Read [§2.1 → §§3–4](https://arxiv.org/html/2612.05815v1#S2.SS1), then follow a scheduler edit in the [live-update walkthrough](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/doc/quickstart.md#33-reload-scheduler-code-and-check-its-logs) through the [change coordinator](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/engine/core/change/coordinator.py#L332) and [version/event log](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/engine/core/change/eventlog.py). A successful `apply` establishes the update transaction, not a throughput gain; promotion needs separate cold-start evaluation. Edits to the [framework core](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/engine/framework.toml) require an engine restart.
+
+**Requirements and release scope.** Bilingual README and deployment guides. The [model-free protocol-check entry](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/tests/framework/formal/README.md) uses Python ≥3.12, `uv`, Java ≥11 and development dependencies: `uv sync --python 3.12`, then `uv run python tests/framework/formal/run.py --bootstrap --replay`. The first bootstrap downloads a pinned TLC jar. These are bounded TLA+ models and Python trace-replay checks, not GPU correctness or speed measurements. The release includes the engine and workload-specific optimization branches; `master` is the general baseline. Full serving additionally needs checkpoint weights, compatible CUDA/kernel dependencies and suitable GPUs; the published examples use one or four SM100 GPUs, not a verified minimum. The standalone evaluation/lineage daemons remain [roadmap items](https://github.com/open-agent-infra/RSInfer/blob/2cb4788363fc743792a8a34550f5c1d2ca670175/README.md#roadmap--documentation). Source reviewed on **2026-12-07**; no installation, protocol test, service or model execution performed here.
 
 <a id="agent-code"></a>
 
@@ -830,6 +840,16 @@ basersi pipeline --list
 
 **Requirements and evidence.** Chinese and English docs. The official [release check](https://github.com/pcj-sudo/FinEvo/blob/c94868d3246047e4dbd04133a5e72ccc34831baa/README.md#2-validate-the-example) passed on Python 3.12, checking 20 task packages, file hashes and the synchronous training configuration. It validates artifacts without recalculating workbooks or calling a model. Solver runs need Docker, LibreOffice and a model endpoint. The [training guide](https://github.com/pcj-sudo/FinEvo/blob/c94868d3246047e4dbd04133a5e72ccc34831baa/training/README.md) uses six eight-GPU nodes. The paper's 88 training and 22 held-out tasks come from 11 source workbooks. The release contains two example workbooks and their tasks.
 
+<a id="loopengine"></a>
+
+### [LoopEngine](https://github.com/BofangJia/LoopEngine) · [paper](https://arxiv.org/abs/2612.06147)
+
+**Related self-improvement mechanism · robot policy post-training.** Read §§3.2–3.4 for the two training stages and §4.1 for the matched-rollout comparison. First imitate successful trajectories. Then compare each binary result with the other results for the same initial condition, including the previous round, and use the relative signal in the second update. The new action policy collects the next round under the same training procedure. [Paper v1](https://arxiv.org/html/2612.06147v1)
+
+**Recommended entry.** Follow the [method and code map](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/docs/method.md) into [`advantage.py`](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/loopengine/advantage.py) and [`loop.py`](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/loopengine/loop.py). Trace how the previous outcomes enter training and how collection and evaluation use separate seeds. For a simulation run, start with the [released LIBERO checkpoint evaluation](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/docs/libero.md#5-evaluate-a-checkpoint). The documented `python -m loopengine.loop` entry with `--rounds 0` evaluates a checkpoint. The [training recipe](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/docs/libero.md#4-run-loopengine) then uses ten rounds with 8,000 training rollouts per round.
+
+**Requirements and evidence.** English. Simulation requires Linux, a pinned OpenPI/JAX environment, NVIDIA GPUs, model weights and simulator assets. The authors used two 80 GB GPUs for LIBERO and eight for RoboTwin 2.0. The public repository and checkpoints cover the π₀.₅ simulation routes. We reviewed the sources and launch instructions on **2026-12-07**. [Setup](https://github.com/BofangJia/LoopEngine/blob/f40f7b5bf3361dbba9fe54e4c556f29e258fe302/README.md#installation) · [Released checkpoints](https://huggingface.co/collections/bofang1227/loopengine)
+
 <a id="memory-skills"></a>
 
 ## Memory and Skills
@@ -1282,6 +1302,8 @@ This checks the runtime and starter evaluation; it does not exercise model-drive
 
 **Language and running requirements.** English; Python ≥3.12, `pip install -e ".[runner]"`, Harbor, model API access, and configured Modal GPU sandboxes. The reviewed README requires GPUs for its tasks; hardware and timeouts are specified per task. Reading the task contract needs no compute service. Use the Scale repository/website linked above; `recursive-self-improvement-bench.com` and RSIBench-Data are different resources with different task counts.
 
+The [December 2 methodology](https://labs.scale.com/blog/rsi-bench) and [official results](https://labs.scale.com/leaderboard/rsi-bench) put the sample in context. The reported evaluation covers 45 tasks across 10 areas. Hidden tests measure the share of the baseline-to-target gap closed. Start with this score definition, then inspect how the public sample turns it into an executable task.
+
 <a id="autorse"></a>
 
 ### [AutoRSE](https://github.com/Ray-Tiann/AutoRSE) · [paper](https://arxiv.org/abs/2610.37228)
@@ -1455,3 +1477,31 @@ python -m harness2 matrix --output plans/main126
 Save the prompt's “Example tool call” block as `response.txt`, then run `python -m harness2 decode --format json_block --tools primitive --resolution 1280x720 --response response.txt` to inspect the parsed action and compiled execution plan without executing it.
 
 **Requirements and evidence.** English. Public release 1.0.0 requires Python ≥3.10. These offline commands use only the standard library. Local checks with Python 3.12 passed: 55 bundled OSWorld tasks, 126 configurations and 6,930 planned episodes per model at one repeat, plus successful decoding of the official example. The generated plan leaves `execution_started` set to `false`. Actual evaluation needs Pillow, a working OSWorld desktop provider, model access and a completion judge. The release covers the main configuration study; the paper's validation-feedback and SFT experiments are outside its scope. [Release notes](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/CHANGELOG.md) · [Setup](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/README.md#installation) · [Protocol and release scope](https://github.com/MassLab-SII/Harness2/blob/e819323cab6d9a3c9383da34546bacf558de3763/docs/protocol.md)
+
+<a id="coding-harness-tax"></a>
+
+### [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657) · [trace viewer](https://harnesstax.github.io/traces/)
+
+**Evaluation tool · coding harness cost.** Read §§3–4 for the comparison of Claude Code, Codex and Pi, §6 for the cost breakdown, and §8 for component ablations. Learn to keep the model and task fixed while comparing success rate and the cost of the prefix, accumulated context and model output. Use this as a companion to the [GUI harness sensitivity study](#gui-harness-tax). [Paper v1](https://arxiv.org/html/2612.05657v1)
+
+**Recommended entry.** Pick a shared task and model in the [public trace viewer](https://harnesstax.github.io/traces/), compare two harnesses, and read Appendix C for how the attribution is estimated. Check §§3–4 for repeated runs and aggregate comparisons before generalizing from one trace. The [published dataset](https://huggingface.co/datasets/melissapan/harnesstax/tree/3131f466576ff8f6fd746d71e36d548efbccdb76) also covers controlled studies.
+
+**Requirements and evidence.** English. The browser entry uses published runs and needs no local environment or model API. New runs need the benchmarks, harnesses and model access. The **2026-12-07** review covered the paper, the viewer's task manifest and the dataset listing.
+
+<a id="self-modification-evidence"></a>
+
+### [Self-Modification Without Self-Improvement?](https://arxiv.org/abs/2612.04773) · [evidence package](https://zenodo.org/records/24764825)
+
+**Evaluation tool · comparing improvers under matched budgets.** Study how to compare a self-applying improver with a fixed driver when both share the same history access, nested resource caps and endpoint evaluation. Read §§3.1–3.6 for the controls, then §6 and Appendix G for the wider-budget comparison. Appendix J provides one evolved source example; Appendix K distinguishes arithmetic reconstruction from the authors' separate replay and simulated pipeline. [Paper v1](https://arxiv.org/html/2612.04773v1)
+
+**Recommended entry.** Download and extract the [version 1.0.0 archive](https://zenodo.org/api/records/24764825/files/zenodo-evidence-release.zip/content), published on 2026-12-03. From its `anon-evidence/` directory, run these official offline entry points with a new output directory:
+
+```bash
+python -B verify_package.py
+python -I -B study3/recompute.py --output ../study3-recompute
+python -I -B improver-example/check.py
+```
+
+Compare `study3/data/task_means.csv` with the generated `comparison.csv` and `summary.json`, then read `improver-example/selected-vs-I0.diff`. The data contain 30 blocks × five labels × six problems. Local checks passed the 368-file inventory, all 102 Study 3 comparisons (48 for Table 3 and 54 for Appendix G), and the selected improver's source, selection rule and diff checks.
+
+**Requirements and evidence.** English; the commands above ran with Python 3.12 and only the standard library, without model calls or executing candidate programs. This is a selected evidence package: raw model logs and most evolved source states are absent, and the included harness is for source review rather than a complete experiment rerun. The main `reproduce.py` entry additionally needs the pinned NumPy, SciPy and pandas dependencies; it was not run here. Read the bundled frozen plans alongside `provenance/chronology.md`: the public hashes verify content but do not independently establish pre-run registration timing.
